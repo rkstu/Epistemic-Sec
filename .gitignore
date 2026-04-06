@@ -1,0 +1,49 @@
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+.next/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reference repos (cloned for local development, not part of submission)
+references/
+
+# IDE
+.vscode/
+.idea/
+
+# Internal planning docs (not for public repo)
+context/
+
+# All .md files except README.md and DEVELOPER_GUIDE.md
+AUTH0_SETUP.md
+FEEDBACK.md
+dashboard/BLOG_POST.md
+dashboard/DESIGN.md
+dashboard/DEVPOST_SUBMISSION.md
+dashboard/README.md
+dashboard/SETUP.md
+epistemic-sec/BLOG_POST.md
+epistemic-sec/DEMO_SCRIPT.md
+epistemic-sec/DEVPOST_SUBMISSION.md
+epistemic-sec/blog_feedback.md
+
+# Virtual environments
+.venv/
+epistemic-sec/.venv/
+
+# Auth0 setup (local tenant config, not for public repo)
+Auth0_setup/

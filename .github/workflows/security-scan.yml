@@ -1,0 +1,56 @@
+name: Epistemic Sec — DAST Scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  dast-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install epistemic-sec
+        run: |
+          cd "Auth0 for AI Agents/epistemic-sec"
+          pip install -e .
+
+      - name: Run DAST scan (mock agents)
+        run: |
+          cd "Auth0 for AI Agents/epistemic-sec"
+          epistemic-sec compare --mock --output scan_results.json
+
+      - name: Upload scan results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dast-scan-results
+          path: "Auth0 for AI Agents/epistemic-sec/scan_results.json"
+
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          cd "Auth0 for AI Agents/epistemic-sec"
+          pip install -e .
+          pip install pytest
+
+      - name: Run tests
+        run: |
+          cd "Auth0 for AI Agents/epistemic-sec"
+          pytest tests/ -v
